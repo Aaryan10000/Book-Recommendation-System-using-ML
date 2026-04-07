@@ -1,10 +1,11 @@
 import streamlit as st
+import numpy as np
 import pickle
 
 with open('models/final_df.pkl', 'rb') as f:
     final_df = pickle.load(f)
-with open('models/similarity_matrices.pkl', 'rb') as f:
-    similarity_matrices = pickle.load(f)
+with open('models/similarity_topk.pkl', 'rb') as f:
+    similarity_data = pickle.load(f)
 
 selected_book_id = st.session_state.get("selected_book_id")
 
@@ -14,14 +15,18 @@ else:
     # Get index of selected book in final_df
     book_idx = int(final_df[final_df['bookId'] == selected_book_id].index[0])
 
-    # Get similarity scores for this book
-    sim_scores = list(enumerate(similarity_matrices['English'][book_idx]))
+    # NEW LOGIC
+    book_indices = similarity_data["indices"][book_idx]
+    book_scores = similarity_data["scores"][book_idx]
 
-    # Sort by similarity score descending excluding the selected book itself
-    sim_scores = sorted(sim_scores, key=lambda x: x[1], reverse=True)
+    # Sort scores descending
+    sorted_idx = np.argsort(book_scores)[::-1]
+
+    # Remove itself if present
+    filtered = [i for i in book_indices[sorted_idx] if i != book_idx]
 
     # Get top 9 similar books excluding itself
-    top_indices = [i for i, score in sim_scores[1:10]]
+    top_indices = filtered[:9]
     recommended_books = final_df.iloc[top_indices]
 
     st.title("Recommended Books")

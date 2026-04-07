@@ -12,11 +12,11 @@ rawData/*.csv
 # Saved Models and Notebooks
 *.ipynb
 *.pkl
-models/similarity_matrices.pkl
+models/similarity_matrices_comp.pkl
 
 # But keep those in recommender_Model
 !models/final_df.pkl
-!models/tfidf_matrices.pkl
+!models/similarity_topk.pkl
 
 # Python cache and logs
 __pycache__/
