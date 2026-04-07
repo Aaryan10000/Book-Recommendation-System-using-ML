@@ -103,7 +103,8 @@ Show 6 similar recommended books from the book you initially choose from your fa
 ├── .gitignore
 ├── .streamlit/config.toml # Streamlit app configuration
 ├── LandingPage.py # Main app entry point
-├── downloadModel.py # Downloads model from Google Drive
+├── data/
+│ ├── Books_10000.csv
 ├── pages/
 │ ├── 1_GenrePage.py
 │ ├── 2_SuggBooks.py
@@ -112,7 +113,7 @@ Show 6 similar recommended books from the book you initially choose from your fa
 ├── rawData/rawDatasetDownload.py # Script to retrieve raw data
 ├── recommender_Model/
 │ ├── final_df.pkl # Processed book dataset
-│ └── tfidf_matrices.pkl # TF-IDF vector data
+│ └── similarity_topk.pkl # similarity matrix model
 └── requirements.txt # Dependencies
 ```
 ---

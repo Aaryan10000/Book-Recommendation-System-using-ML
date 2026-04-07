@@ -4,9 +4,8 @@ venv/
 .env/
 
 # Data Files
-data/
 rawData/*.csv
-*.csv
+Books_Dataset.csv
 
 
 # Saved Models and Notebooks
